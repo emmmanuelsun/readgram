@@ -1,24 +1,156 @@
-<<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Readgram</title>
-    <!-- PWA Link -->
-    <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#0a0a0c" />
-  </head>
-  <body class="bg-[#0a0a0c]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-    
-    <!-- Register Service Worker for PWA -->
-    <script>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js');
-        });
-      }
-    </script>
-  </body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Readgram</title>
+<meta name="claude:search" content="Readgram is a micro-learning app with short idea cards. Readers study cards, answer quick quizzes, review them later, save favourites and track a daily goal and streak. Dark indigo design with serif headings.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0c;--card:#0d1225;--line:#1e2640;--text:#ededf5;--mute:#9aa3b8;--accent:#6366f1;--soft:#a5a8ff;--gold:#ffd84d;--ok:#4ade80;--no:#f87171;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--soft);outline-offset:2px}
+.pri{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.app{display:grid;grid-template-columns:220px 1fr;max-width:1180px;margin:auto}
+nav{padding:28px 16px;display:flex;flex-direction:column;gap:6px;align-self:start;position:sticky;top:env(safe-area-inset-top,0)}
+.logo{font-weight:700;letter-spacing:.12em;margin:0 0 24px 12px}
+nav button{background:none;border-color:transparent;text-align:left;color:var(--mute)}
+nav button[aria-current]{background:#171a3a;color:var(--text)}
+main{padding:28px;min-width:0}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.25;margin:0 0 12px}h1{font-size:2rem}
+.mute{color:var(--mute)}
+.today{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-items:start}
+.card,.panel{background:linear-gradient(160deg,#111735,#050919);border:1px solid var(--line);border-radius:22px;padding:28px}
+.card{touch-action:pan-y}.panel{padding:18px;border-radius:16px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.between{justify-content:space-between}
+.tag{color:var(--soft);background:#1a1c45;border-radius:99px;padding:3px 12px;font-size:.8rem}
+.try{border-left:3px solid var(--gold);padding-left:14px;margin:20px 0}.try b{color:var(--gold)}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 18px}.bar i{display:block;height:100%;background:var(--accent)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;border-radius:12px}
+.right{border-color:var(--ok)}.wrong{border-color:var(--no)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+input,textarea{width:100%;background:#050919;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.week{display:flex;gap:8px;align-items:end;height:120px}.week div{flex:1;background:var(--accent);border-radius:6px 6px 0 0;min-height:3px}
+@media(max-width:860px){.today{grid-template-columns:1fr}}
+@media(max-width:640px){.app{display:block}main{padding:18px 14px 100px}
+nav{position:fixed;top:auto;bottom:0;left:0;right:0;flex-direction:row;justify-content:space-around;background:var(--bg);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));z-index:2}
+.logo{display:none}nav button{padding:8px 10px;font-size:.85rem}.card{padding:20px}}
+[hidden]{display:none!important}.solo{display:block;max-width:920px}.hero{text-align:center;padding:48px 0}.hero h1{font-size:clamp(2.2rem,6vw,3.6rem)}section{margin:36px 0}a{color:var(--soft)}
+:root[data-light]{color-scheme:light;--bg:#faf8f3;--card:#fff;--line:#dcd8ce;--text:#1b1d2a;--mute:#565c70;--soft:#3730a3;--gold:#8a6100;--ok:#15803d;--no:#b91c1c}
+:root[data-light] .card,:root[data-light] .panel,:root[data-light] input,:root[data-light] textarea{background:#fff}:root[data-light] .tag,:root[data-light] nav button[aria-current]{background:#e8e8fd}
+@media(max-width:640px){nav button{padding:6px}}
+:root{--bg:#17123a;--line:#3b3275;--card:#241d55;--accent:#ff5a4e}:root[data-light]{--bg:#fff7ed;--card:#fff;--line:#f1ddc8;--text:#211a4d;--mute:#5d5780;--soft:#5b2bd9;--gold:#9a5b00}
+.pri,.card .pri{background:#d93a2f;border-color:#d93a2f;color:#fff}.bar i{background:linear-gradient(90deg,#ff5a4e,#ffb020,#14b8a6)}.week div{background:#8b5cf6}
+.art{display:block;width:100%;height:auto;border-radius:14px;margin:14px 0 0}.hero .art{max-width:520px;margin:20px auto}
+:root[data-light] nav button[aria-current]{background:#ffe1d6}:root[data-light] .card{box-shadow:0 14px 34px #5b2bd91f}
+section .panel:nth-child(3n+1),aside .panel:nth-child(1){border-top:6px solid #ff5a4e}section .panel:nth-child(3n+2),aside .panel:nth-child(2){border-top:6px solid #14b8a6}section .panel:nth-child(3n){border-top:6px solid #8b5cf6}
+nav{height:100vh;border-right:1px solid var(--line);overflow-y:auto}nav button{display:flex;gap:12px;align-items:center;border-radius:12px}nav svg,#tabs svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.badge{margin-left:auto;background:#d93a2f;color:#fff;border-radius:9px;padding:0 7px;font-size:.75rem}.me{margin-top:auto;padding:12px;border:1px solid var(--line);border-radius:14px}
+.app.slim{grid-template-columns:78px 1fr}.slim nav .t,.slim .me,.slim .logo{display:none}#top,#tabs,#scrim{display:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}.stats b{display:block;font-size:1.8rem}.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:320px}.heat i{aspect-ratio:1;border-radius:6px;background:var(--line)}.heat i.on{background:#14b8a6}
+.path{display:flex;flex-direction:column;align-items:center;gap:14px}.node{display:flex;gap:10px;align-items:center;max-width:85%}.node:nth-child(odd){transform:translateX(-10%)}.node:nth-child(even){transform:translateX(10%)}.node b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#8b5cf6;color:#fff;flex:none}.node.did b{background:#0f766e}
+@media(max-width:640px){.app.slim{display:block}#top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+nav{top:0;bottom:0;right:auto;width:270px;height:100%;flex-direction:column;justify-content:flex-start;padding:calc(20px + env(safe-area-inset-top,0px)) 14px 20px;transform:translateX(-105%);transition:transform .2s;z-index:5}nav.open{transform:none}nav button{padding:11px 14px;font-size:1rem}nav .logo{display:block}.slim nav .t{display:inline}.slim .me{display:block}nav .fold{display:none}
+#scrim.open{display:block;position:fixed;inset:0;background:#0008;z-index:4}#tabs{display:flex;justify-content:space-around;position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:3}#tabs button{background:none;border:0;display:flex;flex-direction:column;align-items:center;font-size:.75rem;color:var(--mute)}#tabs [aria-current]{color:var(--soft);font-weight:700}}
+#top[hidden],#tabs[hidden]{display:none}
+body{overflow-x:hidden}.hero2{position:relative;overflow:hidden;color:#fff;margin:-28px calc(50% - 50vw) 0;padding:20px max(20px,calc(50vw - 440px)) 56px;min-height:640px;background:linear-gradient(160deg,#2b1c3f 0%,#6b4a6e 40%,#4a3766 70%,#1f2547 100%);text-align:left}
+.hero2>*{position:relative}.hero2 .hills{position:absolute;left:0;bottom:0;width:100%;height:55%}.hero2 button{background:transparent;border-color:#ffffff73;color:#fff;padding:10px 22px}.hero2 button.light{background:#fbf8f4;color:#2b1c3f;font-weight:600}
+.hero2 h1{font:500 clamp(2.5rem,7vw,4.4rem)/1.08 Newsreader,Georgia,serif;max-width:13ch;margin:14px 0 18px}.eyebrow{letter-spacing:.14em;font-size:.75rem;color:#ffc9d6;margin:72px 0 0;text-transform:uppercase}.lead{max-width:52ch;color:#f1eaf5}.quote{font:500 1.5rem/1.35 Newsreader,Georgia,serif;color:#e4d9ea;max-width:24ch;margin:56px 0 0}
+@media(max-width:640px){.hero2{margin-top:-18px}.eyebrow{margin-top:44px}}
+@media(max-width:640px){.hero2 .logo{display:block}.hero2 .between .light{display:none}}
+.auth{max-width:420px;margin:8vh auto}
+</style></head><body>
+<header id="top"><button data-do="menu" aria-label="Menu">☰</button><b>READGRAM</b><span id="mini"></span></header><div id="scrim" data-do="menu"></div><div class="app"><nav id="nav"></nav><main id="main"></main></div><div id="tabs"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// PASTE YOUR TWO VALUES HERE (never the secret or service_role key)
+const SUPABASE_URL='https://wubmqmmrrpesbvpfgery.supabase.co';
+const SUPABASE_KEY='sb_publishable_J0MAQWdYTAskE5y_dtaNlw_np9pAUMP';
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let user=null,db=[],ids=[],mode='up',openId=null,msg='',timer;
+const board=()=>ids.map(i=>db.find(c=>c.id==i)).filter(Boolean);
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={light:true,goal:3,days:{},saved:[],rev:{},mine:[]};
+const save=()=>{if(!user)return;clearTimeout(timer);timer=setTimeout(async()=>{const{error}=await sb.from('state').upsert({user_id:user.id,data:S});if(error)alert('Progress not saved: '+error.message)},400)};
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};
+const all=()=>{const p=c=>(S.topics||[]).includes(c.topic)?0:1;return db.concat(S.mine).sort((a,b)=>p(a)-p(b))},done=(d=day())=>S.days[d]||[];
+const streak=()=>{let n=0,i=done().length?0:-1;while(done(day(i)).length){n++;i--}return n};
+const due=()=>all().filter(c=>S.rev[c.id]&&S.rev[c.id].due<=day());
+const topics=['Productivity','Philosophy','Learning','Decisions'];
+const paths=[];
+const sources=[['Standard Ebooks','Well formatted classic books','https://standardebooks.org/ebooks'],['Project Gutenberg','Large collection of older books','https://www.gutenberg.org/'],['LibriVox','Volunteer-read audiobooks','https://librivox.org/'],['NASA library','Science images, audio and video','https://images.nasa.gov/']];
+let view='intro',sure=false,at=0,quiz=null,filter='',order={};
+const opts=c=>{const o=order[c.id]||(order[c.id]=[...c.a].sort(()=>Math.random()-.5));
+return '<h2>'+esc(c.q)+'</h2>'+o.map(x=>{const k=quiz&&quiz.id==c.id&&quiz.pick?(x==c.a[0]?'right':x==quiz.pick?'wrong':''):'';return `<button class="opt ${k}" data-do="ans" data-v="${esc(x)}" data-id="${c.id}">${esc(x)}</button>`}).join('')};
+const scenes={Productivity:['#ff8a5b','<path fill="#fff" d="M60 120V92h45v28zM125 120V72h45v48zM190 120V50h45v70zM255 120V26h45v94z"/><circle cx="345" cy="40" r="22" fill="#ffd166"/>'],Philosophy:['#7c5cff','<path fill="#fff" d="M110 45L200 12l90 33zM125 52h22v60h-22zM189 52h22v60h-22zM253 52h22v60h-22zM105 114h190v12H105z"/><circle cx="345" cy="35" r="18" fill="#ffd166"/>'],Learning:['#0fa3a3','<path fill="#fff" d="M95 40q60-18 101 10v75q-45-25-101-8zM305 40q-60-18-101 10v75q45-25 101-8z"/><circle cx="200" cy="22" r="13" fill="#ffd166"/>'],Decisions:['#e8487f','<path stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" d="M200 130V90Q200 60 120 35M200 90Q200 60 280 35"/><circle cx="120" cy="35" r="17" fill="#ffd166"/><circle cx="280" cy="35" r="17" fill="#211a4d"/>']};
+const art=t=>{const s=scenes[t]||['#3b82f6','<path fill="#fff" d="M120 30h160v70h-90l-35 25v-25h-35z"/><circle cx="200" cy="65" r="16" fill="#ffd166"/>'];return `<svg class="art" viewBox="0 0 400 140" aria-hidden="true"><rect width="400" height="140" fill="${s[0]}"/><circle cx="40" cy="20" r="60" fill="#fff" opacity=".15"/>${s[1]}</svg>`};
+function cardHTML(c){const on=S.saved.includes(c.id);return `<article class="card"><div class="row between"><span class="tag">${esc(c.topic)}</span><span class="row"><button data-do="say">Listen</button><button data-do="bm" aria-pressed="${on}">${on?'Saved':'Save'}</button></span></div>
+${art(c.topic)}<h1 style="margin-top:18px">${esc(c.title)}</h1><p>${esc(c.body)}</p>${c.tip?`<p class="try"><b>Try this today.</b> ${esc(c.tip)}</p>`:''}<p class="mute">${esc(c.src||'')}</p>
+<div class="row"><button class="pri" data-do="read">${done().includes(c.id)?'Learned today':'Mark as learned'}</button>${c.q?'<button data-do="quiz">Quiz me</button>':''}<button data-do="copy">Copy</button></div>
+${quiz&&quiz.id==c.id?opts(c):''}</article>`}
+const xp=()=>Object.values(S.days).reduce((n,d)=>n+d.length,0)*10;
+function stats(){const x=xp(),learned=Object.keys(S.rev);return `<div class="stats">${[[x,'XP'],[1+Math.floor(x/50),'Level'],[streak(),'Day streak'],[learned.length,'Ideas learned']].map(s=>`<div class="panel"><b>${s[0]}</b>${s[1]}</div>`).join('')}</div><div class="panel"><h2>Last 28 days</h2><div class="heat">${Array.from({length:28},(_,i)=>`<i class="${done(day(i-27)).length?'on':''}" title="${day(i-27)}"></i>`).join('')}</div></div><div class="panel"><h2>Topic mastery</h2>${topics.map(t=>{const l=all().filter(c=>c.topic==t),n=l.filter(c=>S.rev[c.id]).length;return `${t}: ${n} of ${l.length}<div class="bar"><i style="width:${n/(l.length||1)*100}%"></i></div>`}).join('')}</div><div class="panel"><h2>Badges</h2><div class="row">${[['First idea',learned.length>=1],['3 day streak',streak()>=3],['5 ideas',learned.length>=5],['100 XP',x>=100]].map(b=>`<span class="tag">${b[1]?'★':'Locked:'} ${b[0]}</span>`).join('')}</div></div>`}
+const views={
+settings(){return `<h1>Settings</h1><div class="panel"><h2>Profile</h2><input id="sn" aria-label="First name" placeholder="First name" value="${esc(S.name||'')}"><button data-do="name">Save name</button></div><div class="panel"><h2>Daily goal</h2><div class="row">${[1,3,5].map(g=>`<button class="${S.goal==g?'pri':''}" data-do="goal" data-v="${g}">${g} a day</button>`).join('')}</div></div><div class="panel"><h2>Appearance and data</h2><div class="row"><button data-do="light">${S.light?'Dark':'Light'} theme</button><button data-do="go" data-v="intro">About Readgram</button><button data-do="out">Log out</button><button data-do="wipe">${sure?'Tap again to delete everything':'Reset my progress'}</button></div></div>`},
+intro(){return `<div class="hero2"><svg class="hills" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#8d6a8f" opacity=".35" d="M0 90Q60 40 130 85T270 70T400 60V200H0z"/><path fill="#3d2d5c" opacity=".6" d="M0 130Q80 80 170 125T400 105V200H0z"/><path fill="#191b38" opacity=".8" d="M0 170Q110 125 220 165T400 150V200H0z"/></svg>
+<div class="row between"><b class="logo" style="margin:0">READGRAM</b><span class="row"><button data-do="login">Login</button><button class="light" data-do="go" data-v="join">Get started</button></span></div>
+<p class="eyebrow">Grow a little wiser every day</p><h1>Two quiet minutes. One idea that stays with you.</h1><p class="lead">Readgram brings short lessons, quick quizzes and timely review into one calm place, so what you read today is still with you next week.</p>
+<p class="row"><button class="light" data-do="go" data-v="join">Get started</button></p><p class="quote">You don’t have to finish a shelf of books to start thinking differently.</p></div>
+<section class="grid">${[['Read','One clear idea and one thing to try.'],['Quiz','Check that it made sense.'],['Remember','Cards return for review over time.']].map(x=>`<div class="panel"><h2>${x[0]}</h2><span class="mute">${x[1]}</span></div>`).join('')}</section>
+<section><h2>Planned plans</h2><div class="grid">${[['Free','20 new cards a day, quizzes and review.'],['Premium','Unlimited paths, offline use and AI tools.'],['Teams and schools','Private lessons and progress reports.']].map(x=>`<div class="panel"><h2>${x[0]}</h2><span class="mute">${x[1]}</span></div>`).join('')}</div></section><p class="mute">Paid plans are not on sale yet.</p>`},
+join(){return `<h1>Make it yours</h1><p class="mute">This preview creates a profile on this device only. No password needed.</p><input id="name" placeholder="First name" aria-label="First name"><h2>Pick your topics</h2><div class="row">${topics.map(t=>`<button data-do="topic" data-v="${t}" class="${(S.topics||[]).includes(t)?'pri':''}">${t}</button>`).join('')}</div><h2 style="margin-top:20px">Daily goal</h2><div class="row">${[1,3,5].map(g=>`<button class="${S.goal==g?'pri':''}" data-do="goal" data-v="${g}">${g} a day</button>`).join('')}</div><p><button class="pri" data-do="start">Start learning</button></p>`},
+explore(){return `<h1>Explore</h1>${paths.map(p=>`<div class="panel">${art(seed.find(c=>c.id==p[1][0]).topic)}<h2>${p[0]}</h2><p class="mute">${p[1].filter(i=>S.rev[i]).length} of ${p[1].length} learned</p><div class="path">${p[1].map((i,n)=>`<button class="node ${S.rev[i]?'did':''}" data-do="open" data-id="${i}"><b>${S.rev[i]?'✓':n+1}</b>${seed.find(c=>c.id==i).title}</button>`).join('')}</div></div>`).join('')}<section><h1>Books, audio and video</h1><div class="grid">${sources.map(s=>`<div class="panel"><h2><a href="${s[2]}" target="_blank" rel="noopener">${s[0]}</a></h2><span class="mute">${s[1]}</span></div>`).join('')}</div><p class="mute">Check each item’s rights for your country before reusing it commercially.</p></section>`},
+today(){const l=board(),n=done().length;if(!l.length)return '<h1>You are all caught up</h1><p class="mute">No new cards yet. Come back tomorrow.</p>';at=(at+l.length)%l.length;return `<h1>Today’s wisdom</h1><p class="mute">${n} of ${S.goal} ideas learned${n>=S.goal?'. Goal reached, well done.':''}</p><div class="bar"><i style="width:${Math.min(100,n/S.goal*100)}%"></i></div>
+<div class="today"><div>${cardHTML(l[at])}<div class="row between" style="margin-top:14px"><button data-do="prev">Previous</button><span class="mute">${at+1} of ${l.length}</span><button data-do="next">Next</button></div></div>
+<aside><div class="panel"><h2>${streak()} day streak</h2><span class="mute">Learn one idea a day to keep it.</span></div><div class="panel"><h2>${due().length} to review</h2><button data-do="go" data-v="review">Start review</button></div></aside></div>`},
+review(){const c=quiz?all().find(x=>x.id==quiz.id):due()[0];if(!c)return '<h1>Active recall</h1><p class="mute">Nothing is due. Cards you learn come back after 1, 3 and 7 days.</p>';
+return `<h1>Active recall</h1><div class="card">${c.q?opts(c):`<h2>${esc(c.title)}</h2><p class="mute">Say the idea aloud before revealing it.</p>${quiz?`<p>${esc(c.body)}</p>`:`<button data-do="ans" data-v="shown" data-id="${c.id}">Reveal</button>`}`}${quiz&&quiz.pick?'<button class="pri" data-do="cont">Continue</button>':''}</div>`},
+library(){return `<h1>Saved</h1><input id="find" placeholder="Search title or topic" aria-label="Search" value="${esc(filter)}"><div class="grid" id="list">${list()}</div>
+<div class="panel" style="margin-top:24px"><h2>Add your own insight</h2><input id="nt" placeholder="Title" aria-label="Title"><textarea id="nb" rows="3" placeholder="The idea in your words" aria-label="Idea"></textarea><input id="ns" placeholder="Source" aria-label="Source"><button class="pri" data-do="add">Add insight</button></div>`},
+progress(){const w=[-6,-5,-4,-3,-2,-1,0].map(i=>done(day(i)).length),m=Math.max(S.goal,...w);return `<h1>Your progress</h1><div class="panel"><h2>Last 7 days</h2><div class="week">${w.map(v=>`<div style="height:${v/m*100}%" title="${v} learned"></div>`).join('')}</div><p class="mute">${w.join(', ')} ideas, oldest to today</p></div>
+${stats()}`}};
+const list=()=>all().filter(c=>S.saved.includes(c.id)||S.mine.includes(c)).filter(c=>filter=='*'?S.saved.includes(c.id):(c.title+c.topic).toLowerCase().includes(filter.toLowerCase())).map(c=>`<button class="panel" style="text-align:left" data-do="open" data-id="${c.id}"><span class="tag">${esc(c.topic)}</span>${art(c.topic)}<h2 style="margin-top:10px">${esc(c.title)}</h2></button>`).join('')||'<p class="mute">No cards found.</p>';
+let menu=false;
+const icons={today:'M3 11l9-8 9 8v10H3z',explore:'M12 2a10 10 0 100 20 10 10 0 000-20zM16 8l-2 6-6 2 2-6z',review:'M4 12a8 8 0 0114-5l2 2V3M20 12a8 8 0 01-14 5l-2-2v6',library:'M4 4h6v16H4zM14 4h6v16h-6z',progress:'M4 20V10M12 20V4M20 20v-7',settings:'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4'};
+const item=k=>`<button data-do="go" data-v="${k}" title="${k}" ${view==k?'aria-current="page"':''}><svg viewBox="0 0 24 24"><path d="${icons[k]}"/></svg><span class="t">${k[0].toUpperCase()+k.slice(1)}</span>${k=='review'&&due().length?`<span class="badge">${due().length}</span>`:''}</button>`;
+function draw(){if(!user&&view!='intro')view='join';const solo=view=='intro'||view=='join';['#nav','#top','#tabs'].forEach(s=>$(s).hidden=solo);$('.app').classList.toggle('solo',solo);$('.app').classList.toggle('slim',!!S.slim&&!solo);$('#nav').classList.toggle('open',menu);$('#scrim').classList.toggle('open',menu);document.documentElement.toggleAttribute('data-light',!!S.light);
+$('#nav').innerHTML='<p class="logo">READGRAM</p>'+Object.keys(icons).map(item).join('')+`<div class="me"><b>${esc(S.name||'Reader')}</b><br>Level ${1+Math.floor(xp()/50)}, ${xp()} XP<div class="bar"><i style="width:${xp()%50*2}%"></i></div>${done().length} of ${S.goal} today</div><button class="fold" data-do="slim" aria-label="Collapse sidebar">${S.slim?'»':'« <span class="t">Collapse</span>'}</button>`;
+$('#tabs').innerHTML=['today','explore','review','progress'].map(item).join('');$('#mini').textContent='🔥 '+streak();$('#main').innerHTML=views[view]()}
+function move(n){at+=n;quiz=null;draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;const d=b.dataset.do,v=b.dataset.v,c=view=='card'?all().find(x=>x.id==openId):board()[at];
+if(d=='go'){view=v;quiz=null;if(v=='library')filter=''}
+if(d=='prev')return move(-1);if(d=='next')return move(1);
+if(d=='bm')S.saved=S.saved.includes(c.id)?S.saved.filter(x=>x!=c.id):[...S.saved,c.id];
+if(d=='read'&&!done().includes(c.id)){S.days[day()]=[...done(),c.id];S.rev[c.id]=S.rev[c.id]||{step:0,due:day(1)}}
+if(d=='quiz')quiz={id:c.id};
+if(d=='ans'){if(quiz&&quiz.pick)return;const id=b.dataset.id,x=all().find(y=>y.id==id),r=S.rev[id];quiz={id,pick:v};if(view!='review'&&!r){S.rev[id]={step:0,due:day(1)};if(!done().includes(id))S.days[day()]=[...done(),id]}
+if(view=='review'&&r){const ok=!x.q||v==x.a[0];r.step=ok?r.step+1:0;r.due=day([1,3,7,30][Math.min(r.step,3)])}}
+if(d=='cont'){quiz=null;order={}}
+if(d=='say'&&window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(c.title+'. '+c.body));return}
+if(d=='copy'){const t=c.title+': '+c.body+' ('+c.src+')';navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>b.textContent='Copied',()=>b.textContent='Copy failed');return}
+if(d=='goal')S.goal=+v;
+if(d=='topic'){const t=S.topics||[];S.topics=t.includes(v)?t.filter(x=>x!=v):[...t,v];const n=$('#name').value;save();draw();$('#name').value=n;return}
+if(d=='start'){S.name=$('#name').value.trim();S.joined=true;view='today';at=0}
+if(d=='light')S.light=!S.light;
+if(d=='wipe'){if(!sure){sure=true;draw();return}S={goal:3,days:{},saved:[],rev:{},mine:[],light:true};view='today'}
+if(d=='login'){mode='in';msg='';view=user?'today':'join'}if(d=='go'&&v=='join'){mode='up';msg='';if(user)view='today'}if(d=='mode'){mode=mode=='up'?'in':'up';msg=''}if(d=='auth'){auth();return}if(d=='out'){clearTimeout(timer);sb.from('state').upsert({user_id:user.id,data:S}).then(()=>sb.auth.signOut()).then(()=>location.reload());return}
+menu=d=='menu'&&!menu;if(d=='slim')S.slim=!S.slim;if(d=='name')S.name=$('#sn').value.trim();
+sure=false;
+if(d=='chip'){filter='*';$('#list').innerHTML=list();return}
+if(d=='open'){openId=b.dataset.id;view='card';quiz=null}
+if(d=='add'){const t=$('#nt').value.trim(),x=$('#nb').value.trim();if(!t||!x){b.textContent='Add a title and idea first';return}S.mine.push({id:'m'+Date.now(),topic:'My notes',title:t,body:x,src:$('#ns').value.trim()||'My own note'})}
+save();draw()});
+document.addEventListener('input',e=>{if(e.target.id=='find'){filter=e.target.value;$('#list').innerHTML=list()}});
+document.addEventListener('keydown',e=>{if(view=='today'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){if(e.key=='ArrowRight')move(1);if(e.key=='ArrowLeft')move(-1)}});
+let sx=null;document.addEventListener('touchstart',e=>sx=e.target.closest('.card')?e.touches[0].clientX:null);
+document.addEventListener('touchend',e=>{if(sx===null||view!='today')return;const x=e.changedTouches[0].clientX-sx;if(Math.abs(x)>70)move(x<0?1:-1)});
+views.join=()=>`<div class="auth"><p class="logo" style="display:block;margin:0 0 24px">READGRAM</p><h1>${mode=='up'?'Create your account':'Welcome back'}</h1><input id="em" type="email" autocomplete="email" placeholder="Email" aria-label="Email"><input id="pw" type="password" autocomplete="${mode=='up'?'new':'current'}-password" placeholder="Password (6+ characters)" aria-label="Password"><p role="status">${esc(msg)}</p><div class="row"><button class="pri" data-do="auth">${mode=='up'?'Sign up':'Log in'}</button><button data-do="mode">${mode=='up'?'I have an account':'Create an account'}</button><button data-do="go" data-v="intro">Back</button></div></div>`;
+views.card=()=>{const c=all().find(x=>x.id==openId);return c?cardHTML(c):'<p>Card not found.</p>'};
+async function load(u){user=u;const st=await sb.from('state').select('data').maybeSingle();const n=await sb.rpc('next_cards');const cs=await sb.from('cards').select('*');
+const e=st.error||n.error||cs.error;if(e){user=null;msg=e.message;view='join';return draw()}
+if(st.data)Object.assign(S,st.data.data);db=cs.data;ids=n.data.map(c=>c.id);view='today';at=0;draw()}
+async function auth(){const c={email:$('#em').value.trim(),password:$('#pw').value};const{data,error}=mode=='up'?await sb.auth.signUp(c):await sb.auth.signInWithPassword(c);
+if(error||!data.session){msg=error?error.message:'Check your email to confirm, then log in.';if(!error)mode='in';return draw()}load(data.user)}
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&(e.target.id=='em'||e.target.id=='pw'))auth()});
+draw();sb.auth.getSession().then(({data})=>{if(data.session)load(data.session.user)});
+</script></body></html>
