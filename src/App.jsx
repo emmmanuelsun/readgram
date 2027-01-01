@@ -5,7 +5,6 @@ import { Bookmark, Sparkles, Brain, Flame, Wand2, Loader2, X, ArrowRight, ArrowL
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const supabase = createClient(supabaseUrl, supabaseAnonKey);
-const geminiApiKey = import.meta.env.VITE_GEMINI_API_KEY;
 
 const CURATED_FALLBACKS = [
   {
